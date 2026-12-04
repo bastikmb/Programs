@@ -127,3 +127,10 @@ mitsamt Aufnahmedatum unverändert.
 ```
 python -m unittest test_foto_sortierer.py
 ```
+
+## Dokumentation in Obsidian
+
+Der Ordner `obsidian/Foto-Sortierer/` enthält eine ausführliche Projektdokumentation
+als Obsidian-Notizen (Übersicht, Bedienung, Funktionsweise, Sicherheitskonzept,
+Build & Release, Technik, Entwicklungsverlauf). Zum Benutzen den Ordner einfach in
+das eigene Obsidian-Vault kopieren und die Notiz `Foto-Sortierer` öffnen.
