@@ -26,7 +26,7 @@ Konstanten: `LEITNER_BOX_INTERVALS_DAYS = [1,2,4,7,14,30]`, `LEITNER_MAX_BOX = 6
 |---|---|
 | Mindestens ein Fehlversuch | **Fach 1** |
 | Richtig im ersten Versuch, 0 oder 1 Tipp | **ein Fach höher** (neues Wort: Fach 2) |
-| Richtig, aber **2 oder mehr Tipps** | **Fach bleibt** (neues Wort: Fach 1) |
+| Richtig, aber **2 oder mehr Tipps** | **Fach bleibt** (neues Wort: Fach 1); Wort kommt in der Runde noch einmal |
 | Lösung zeigen / Überspringen | keine Änderung |
 
 - Erreicht ein Wort Fach 6, gibt es +5 Punkte („Gemeistert“). Das zählt für die Familie „Meisterschaft“ und für „Gelernt“ in der [[Saison-Tabelle]].
@@ -34,7 +34,7 @@ Konstanten: `LEITNER_BOX_INTERVALS_DAYS = [1,2,4,7,14,30]`, `LEITNER_MAX_BOX = 6
 - Fällige Wörter (`dueDate` ≤ heute) erscheinen in der [[Trainings-Session]].
 
 ## Tipp-Regel (seit 2026-11-23)
-Ein einzelner Tipp zählt weiter als „richtig gelernt“. Ab dem zweiten Tipp rückt das Wort nicht vor. Begründung: Mit vielen Tipps ist das Wort noch nicht sicher. Siehe [[Änderungsprotokoll]].
+Ein einzelner Tipp zählt weiter als „richtig gelernt“. Ab dem zweiten Tipp rückt das Wort nicht vor. Seit 2026-12-05 kommt es außerdem in derselben Runde noch einmal dran, wie nach einem Fehler; in Fach 1 fällt es dabei aber nicht zurück. Begründung: Mit vielen Tipps ist das Wort noch nicht sicher. Siehe [[Änderungsprotokoll]].
 
 Ansicht in der App: Lernfortschritt-Bildschirm (über die Serien-Kachel).
 

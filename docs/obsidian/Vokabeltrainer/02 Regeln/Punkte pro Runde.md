@@ -16,7 +16,7 @@ Code: `finalizeRoundAndUpdateProfile()`, `comboBonusForStreak()`, `applyPageSetB
 | Jeder Fehlversuch | −1 (nicht unter 0) |
 | Jeder 💡 Tipp | −1 |
 | Lösung zeigen / Überspringen | Karte = **0** |
-| Wiederholungskarte (nach Fehler, später in der Runde) | startet mit **5** |
+| Wiederholungskarte (nach Fehler oder ab dem 2. Tipp, später in der Runde) | startet mit **5** |
 
 ## Kombo
 Ab der **2. richtigen Antwort in Folge** gibt es Extrapunkte: `min(Kombo − 1, 5)`, also +1, +2 … höchstens **+5** pro Karte. Ein Fehler, Überspringen oder Lösung zeigen setzt die Kombo auf 0.

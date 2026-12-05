@@ -21,13 +21,13 @@ aktualisiert: 2026-12-05
 | Knopf | Wirkung |
 |---|---|
 | Prüfen | Antwort bewerten |
-| 💡 Tipp | deckt Buchstaben an zufälligen Stellen auf (etwa Wortlänge ÷ 4), −1 Punkt auf der Karte; **ab dem 2. Tipp bleibt das Wort in seinem Fach**, siehe [[Lernkartei (Leitner)]] |
+| 💡 Tipp | deckt Buchstaben an zufälligen Stellen auf (etwa Wortlänge ÷ 4), −1 Punkt auf der Karte; **ab dem 2. Tipp kommt das Wort in der Runde noch einmal und bleibt in seinem Fach**, siehe [[Lernkartei (Leitner)]] |
 | Lösung zeigen | Karte zählt 0 Punkte, Kombo endet; das Fach in der Lernkartei bleibt unverändert |
-| Überspringen | Karte zählt 0 Punkte, Kombo endet, Wort kommt später in der Runde noch einmal; Fach bleibt unverändert |
+| Überspringen | Karte zählt 0 Punkte, Kombo endet; Fach bleibt unverändert |
 | 🔊 Vorlesen | Text-to-Speech, auf Wunsch automatisch (`vocabAutoSpeak`) |
 | Abbrechen | Runde beenden; zählt nicht als abgeschlossene Runde |
 
-Falsch beantwortete Wörter kommen in derselben Runde 3–6 Karten später **noch einmal** (Wiederholungskarte, höchstens einmal je Wort).
+**Wiederholungskarte:** Ein Wort kommt in derselben Runde 3–6 Karten später **noch einmal**, wenn es mindestens einmal falsch beantwortet wurde **oder** wenn man 2 oder mehr Tipps gebraucht hat (seit 2026-12-05). Das passiert höchstens einmal je Wort und Runde. Überspringen oder Lösung zeigen allein lösen keine Wiederholung aus.
 
 ## Am Ende
 ![[05-auswertung.png|300]]

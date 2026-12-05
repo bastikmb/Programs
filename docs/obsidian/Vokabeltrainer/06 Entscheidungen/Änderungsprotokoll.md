@@ -249,6 +249,10 @@ Regeln im Detail: [[Punkte pro Runde]] · Bücher: [[Bücher-Übersicht]]
 ### 2026-11-23
 - `b1388c6` Tipp-Regel: ab dem 2. Tipp bleibt das Wort in seinem Fach
 
+### 2026-12-05
+- Ab dem 2. Tipp wird das Wort in derselben Runde noch einmal abgefragt  
+  *Warum:* Wer viele Tipps braucht, soll das Wort direkt noch einmal selbst schreiben. Fach bleibt (kein Rückfall auf Fach 1).
+
 ## Dokumentation
 - 2026-12-04: Obsidian-Vault für das Repo angelegt (`docs/obsidian/`).
 - 2026-12-05: Ausführliche Vokabeltrainer-Doku (Bedienung, Regeln, Abzeichen, Inhalte, Technik, Grundsätze) eingegliedert.

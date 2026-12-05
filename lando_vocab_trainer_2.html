@@ -15463,8 +15463,13 @@ function isWordNewForProfile(prof, key){
   return !((st.correctCounts||{})[key] || (st.wrongCounts||{})[key] || (st.wordSchedule||{})[key]);
 }
 
+/* Ab dem 2. Tipp kommt das Wort ebenfalls noch einmal (wie nach einem
+   Fehler) -- in der Lernkartei bleibt es dabei aber nur im Fach, statt
+   auf Fach 1 zurückzufallen (siehe updateWordSchedule). */
+const HINTS_FOR_REQUEUE = 2;
 function maybeRequeueCard(card){
-  if(!card.attemptedWrong || card.isRequeue) return;
+  if(card.isRequeue) return;
+  if(!card.attemptedWrong && (card.hintCount||0) < HINTS_FOR_REQUEUE) return;
   const key = card.key;
   if(state.requeuedKeys[key]) return;
   state.requeuedKeys[key] = true;
@@ -16522,7 +16527,7 @@ function initHeroBanner(){
 /* Sichtbar unten auf der Kader-Seite -- damit sich prüfen lässt, ob ein
    Gerät (v.a. die iPhone-Homescreen-App) schon die neueste Version lädt.
    Bei jeder veröffentlichten Änderung hochzählen. */
-const APP_BUILD = "2026-11-23.1";
+const APP_BUILD = "2026-12-05.1";
 
 function initApp(){
   const versionEl = document.getElementById("appVersionLabel");
