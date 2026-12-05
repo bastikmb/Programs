@@ -28,7 +28,7 @@ So wurden die Apps bisher weiterentwickelt (Claude Code in der Cloud mit Zugriff
 - [ ] `APP_BUILD` anpassen
 - [ ] Neue Bücher in `BOOKS`, Kapiteltitel in `PAGE_TITLES`
 - [ ] Profilschema rückwärtskompatibel halten (Felder werden bei Bedarf ergänzt)
-- [ ] Doku aktualisieren ([[Vokabeltrainer – Änderungshistorie]])
+- [ ] Doku aktualisieren ([[Änderungsprotokoll]])
 
 ## Commit-Nachrichten
 Deutsch, kurz, mit App-Präfix, z. B. `Osler Tracker: Auslöser "Lachen" ergänzen`.

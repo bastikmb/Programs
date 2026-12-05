@@ -22,12 +22,13 @@ Sammlung privater Web-Apps im GitHub-Repo **bastikmb/programs**, veröffentlicht
 - [[Osler Tracker – Änderungshistorie]]
 
 ## Vokabeltrainer
-- [[Vokabeltrainer – Überblick]]
-- [[Vokabeltrainer – Bedienung]]
-- [[Vokabeltrainer – Lernmethode & Punkte]]
-- [[Vokabeltrainer – Bücher & Inhalte]]
-- [[Vokabeltrainer – Technik]]
-- [[Vokabeltrainer – Änderungshistorie]]
+Einstieg: [[Vokabeltrainer – Überblick]]
+- **Bedienung:** [[Startbildschirm & Kacheln]] · [[Bücher & Seiten wählen]] · [[Lernrunde]] · [[Trainings-Session]] · [[Profile & Kader]] · [[Tabelle & Teams]] · [[Abzeichen-Seite]] · [[Einstellungen & Design]]
+- **Regeln:** [[Punkte pro Runde]] · [[Lernkartei (Leitner)]] · [[Tagesziel, Serie & Flammen]] · [[Level]] · [[Saison-Tabelle]] · [[Team-Wertung]] · [[Bonuskarten]] · [[Rekorde]]
+- **Abzeichen:** [[Abzeichen-Übersicht]]
+- **Inhalte:** [[Bücher-Übersicht]] · [[Schulbücher]] · [[Erwachsenen-Bücher]] · [[Familie & Tagalog]] · [[Eigene Bücher]] · [[Datenregeln für Vokabeln]]
+- **Technik:** [[Architektur]] · [[Datenmodell (Profil)]] · [[Antwortprüfung]] · [[Firebase & Leaderboard]] · [[Offline, PWA & Icons]] · [[Neues Buch einbauen]] · [[Tests]] · [[Deployment]]
+- **Entscheidungen:** [[Grundsätze]] · [[Änderungsprotokoll]]
 
 ## Allgemein
 - [[Hosting & Deployment]]
