@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/moc, moc]
 aliases: [Vokabeltrainer, Lando Vokabeltrainer, Vokabeltrainer – Start]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-12
 ---
 # ⚽ Vokabeltrainer – Überblick
 
@@ -13,7 +13,7 @@ Die ganze App ist **eine einzige HTML-Datei**. Sie läuft im Browser und lässt 
 
 - Online: https://bastikmb.github.io/Programs/lando_vocab_trainer_2.html
 - Code: `lando_vocab_trainer_2.html` im Repo `bastikmb/Programs`
-- Stand dieser Doku: Build `2026-12-05.1`
+- Stand dieser Doku: Build `2026-12-12.1`
 
 ![[01-start.png|300]]
 

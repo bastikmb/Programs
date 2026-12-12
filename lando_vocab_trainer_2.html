@@ -13047,7 +13047,9 @@ function collectHardWords(){
   for(const card of state.roundCards){
     if(card.isRequeue) continue; // the original card already represents this word here
     if(!card.done) continue;
-    if(!card.firstTry){
+    // ab dem 2. Tipp gilt das Wort ebenfalls als schwierig (Fach bleibt
+    // trotzdem, siehe updateWordSchedule)
+    if(!card.firstTry || (card.hintCount||0) >= HINTS_FOR_REQUEUE){
       hard.push({
         key:card.key,
         onlyDirection:card.onlyDirection||null,
@@ -16527,7 +16529,7 @@ function initHeroBanner(){
 /* Sichtbar unten auf der Kader-Seite -- damit sich prüfen lässt, ob ein
    Gerät (v.a. die iPhone-Homescreen-App) schon die neueste Version lädt.
    Bei jeder veröffentlichten Änderung hochzählen. */
-const APP_BUILD = "2026-12-05.1";
+const APP_BUILD = "2026-12-12.1";
 
 function initApp(){
   const versionEl = document.getElementById("appVersionLabel");

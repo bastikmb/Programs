@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/historie]
 aliases: [Änderungsprotokoll, Changelog, Vokabeltrainer Changelog, Vokabeltrainer – Änderungshistorie]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-12
 ---
 
 # Änderungsprotokoll
@@ -252,6 +252,9 @@ Regeln im Detail: [[Punkte pro Runde]] · Bücher: [[Bücher-Übersicht]]
 ### 2026-12-05
 - Ab dem 2. Tipp wird das Wort in derselben Runde noch einmal abgefragt  
   *Warum:* Wer viele Tipps braucht, soll das Wort direkt noch einmal selbst schreiben. Fach bleibt (kein Rückfall auf Fach 1).
+### 2026-12-12
+- Wörter mit 2 oder mehr Tipps stehen bei „Schwierige Wörter“  
+  *Warum:* Sie sollen in der nächsten Runde („Schwierige üben“) noch einmal geübt werden. Fach, Punkte und Quote bleiben unberührt; echte Fehler unverändert.
 
 ## Dokumentation
 - 2026-12-04: Obsidian-Vault für das Repo angelegt (`docs/obsidian/`).

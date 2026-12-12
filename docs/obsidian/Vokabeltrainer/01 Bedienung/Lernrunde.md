@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/bedienung]
 aliases: [Runde, Lernkarte]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-12
 ---
 # Lernrunde
 
@@ -21,7 +21,7 @@ aktualisiert: 2026-12-05
 | Knopf | Wirkung |
 |---|---|
 | Prüfen | Antwort bewerten |
-| 💡 Tipp | deckt Buchstaben an zufälligen Stellen auf (etwa Wortlänge ÷ 4), −1 Punkt auf der Karte; **ab dem 2. Tipp kommt das Wort in der Runde noch einmal und bleibt in seinem Fach**, siehe [[Lernkartei (Leitner)]] |
+| 💡 Tipp | deckt Buchstaben an zufälligen Stellen auf (etwa Wortlänge ÷ 4), −1 Punkt auf der Karte; **ab dem 2. Tipp kommt das Wort in der Runde noch einmal und steht bei „Schwierige Wörter“; sein Fach bleibt**, siehe [[Lernkartei (Leitner)]] |
 | Lösung zeigen | Karte zählt 0 Punkte, Kombo endet; das Fach in der Lernkartei bleibt unverändert |
 | Überspringen | Karte zählt 0 Punkte, Kombo endet; Fach bleibt unverändert |
 | 🔊 Vorlesen | Text-to-Speech, auf Wunsch automatisch (`vocabAutoSpeak`) |
@@ -32,4 +32,4 @@ aktualisiert: 2026-12-05
 ## Am Ende
 ![[05-auswertung.png|300]]
 
-Die Auswertung („Abpfiff!“) zeigt Punkte, Quote im ersten Versuch, Kombo, Boni, neue [[Rekorde]], neue Abzeichen und den Level-Fortschritt. Darunter: **🔄 Nochmal** (gleiche Runde) und **Schwierige üben**. Die Berechnung steht in [[Punkte pro Runde]].
+Die Auswertung („Abpfiff!“) zeigt Punkte, Quote im ersten Versuch, Kombo, Boni, neue [[Rekorde]], neue Abzeichen und den Level-Fortschritt. Die Liste **„Schwierige Wörter“** enthält jedes Wort mit mindestens einem Fehler, Überspringen oder Lösung zeigen und seit 2026-12-12 auch jedes Wort mit 2 oder mehr Tipps. Darunter: **🔄 Nochmal** (gleiche Runde) und **Schwierige üben** (nächste Runde nur mit diesen Wörtern). Die Berechnung steht in [[Punkte pro Runde]].
