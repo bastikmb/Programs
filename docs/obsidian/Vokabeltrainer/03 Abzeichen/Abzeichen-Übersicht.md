@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/referenz, generiert]
 aliases: [Abzeichen, Badges, Achievements]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-31
 ---
 # Abzeichen-Übersicht
 
@@ -12,7 +12,7 @@ Die App kennt **134 Abzeichen**. Diese Liste wurde direkt aus `ACHIEVEMENTS` und
 - **Familien** fassen Stufen eines Themas zu einer Kachel zusammen (z. B. 5 Stufen „Torjäger“). Auf der [[Abzeichen-Seite]] sieht man je Familie die nächste Stufe und den Fortschritt.
 - Freigeschaltet ist freigeschaltet: Abzeichen werden nie wieder entzogen, auch wenn sich eine Bedingung später ändert (z. B. ein neues Schulbuch bei „Weltreisender“).
 - Beim Laden prüft die App rückwirkend, ob Abzeichen schon verdient sind („Retrofit“). Ausgenommen sind: `comeback_pause`, `newwords_100`, `newwords_1000`, `newwords_25`, `newwords_250`, `newwords_500` – diese gibt es nur für echte neue Leistungen ab ihrer Einführung.
-- In die [[Saison-Tabelle]] gehen Abzeichen mit bis zu 100 Punkten ein (60 für neue in den letzten 28 Tagen, 40 für die Sammlung, fester Nenner 129).
+- In die [[Saison-Tabelle]] gehen Abzeichen mit bis zu 100 Punkten ein (60 für neue in der laufenden Saison, 40 für die Sammlung, fester Nenner 129).
 
 ## Familien
 

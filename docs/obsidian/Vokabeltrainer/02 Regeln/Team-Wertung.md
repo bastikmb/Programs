@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/referenz, team]
 aliases: [Teams, Team-Tabelle]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-31
 ---
 # Team-Wertung
 
@@ -10,6 +10,8 @@ aktualisiert: 2026-12-05
 Jedes Profil wählt ein Lieblingsteam aus **36 Teams** (1. und 2. Bundesliga 2026/27, `TEAM_LIST`).
 
 ## Teampunkte
+Grundlage sind die Saisonpunkte der Mitglieder. Seit 2027 läuft die Saison über das Kalenderjahr, siehe [[Saison-Tabelle]]. Zum Jahreswechsel startet also auch die Team-Tabelle bei 0.
+
 `(Summe der Saisonpunkte aktiver Mitglieder + 2 × Ligadurchschnitt) / (aktive Mitglieder + 2)`
 
 Die zwei „virtuellen Durchschnittsspieler“ (`TEAM_SHRINK_K = 2`) sorgen dafür, dass ein Team mit nur einem sehr guten Spieler nicht sofort oben steht. Große und kleine Teams werden so fair verglichen.

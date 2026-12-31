@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/technik, firebase]
 aliases: [Firebase, Firestore, Leaderboard]
-aktualisiert: 2026-12-05
+aktualisiert: 2026-12-31
 ---
 # Firebase & Leaderboard
 
@@ -14,7 +14,7 @@ Die Online-[[Tabelle & Teams|Tabelle]] nutzt **Google Firebase**: Firestore und 
 2. Jedes Profil hat eine `cloudId`. Die Dokument-ID ist `uid_cloudId`.
 3. Nach jeder Runde schreibt `doSyncProfileToLeaderboard()` in die Collection **`leaderboard_v1`**:
    - Basisfelder: `cloudId`, `nickname` (≤ 24 Zeichen), `totalPoints`, `roundsCompleted`, `bestFirstTryPct`, `longestStreak`, `achievementsUnlocked`, `distinctPageSetsCompleted`, `team`, `leagueScore`, `updatedAt`
-   - Saisonfelder aus `buildSeasonPayload()`: `sDays` (Tag → [richtige, Flamme, gemeistert]) der letzten 28 Tage, `sBadgeDays`, `sAcc`, `lastActiveDay`, `seasonVersion`
+   - Saisonfelder aus `buildSeasonPayload()`: `sDays` (Tag → [richtige, Flamme, gemeistert]) der laufenden Saison (Kalenderjahr; bis 2026: letzte 28 Tage), `sBadgeDays`, `sAcc`, `lastActiveDay`, `seasonVersion`
    - Lehnen die Regeln die Saisonfelder ab (alte Regeln), wird nur der Basisteil geschrieben (`legacyData`).
 4. Die Tabelle lädt die Einträge und rechnet **auf dem Gerät** mit `computeSeasonFromRow()` die Saisonpunkte aus, siehe [[Saison-Tabelle]].
 

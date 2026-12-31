@@ -2943,17 +2943,17 @@ body.dark-theme .feedback-overlay-inner { border:1px solid var(--border); }
   <div id="screen-leaderboard" class="screen">
     <h2 class="screen-title">
       <span>⚽ Bundesligatabelle</span>
-      <small class="screen-sub">Die Vokabel-Liga online</small>
+      <small class="screen-sub" id="lbSeasonSub">Die Vokabel-Liga online</small>
     </h2>
     <div id="leaderboardProfileLabel" class="section-sub" style="margin-bottom:0.5rem;"></div>
     <details class="section-sub lb-explain" style="margin-bottom:1rem;">
       <summary>Wie werden die Punkte berechnet?</summary>
-      Gezählt werden nur die letzten 28 Tage (max. 1000 Punkte):<br>
+      <span id="lbExplainBody">Gezählt werden nur die letzten 28 Tage (max. 1000 Punkte):<br>
       ⚽ Fleiß bis 300 – richtige Antworten (voll ab 700)<br>
       🎯 Genauigkeit bis 250 – Erstversuch-Quote deiner letzten 10 Runden (eine schwächere Runde zählt erst ab dem nächsten Tag, Trainings-Sessions zählen nur, wenn sie die Quote heben)<br>
       🔥 Konstanz bis 200 – Tage mit geschafftem Tagesziel (voll ab 20)<br>
       📦 Gelernt bis 150 – Wörter, die in Fach 6 angekommen sind (voll ab 40)<br>
-      🏅 Abzeichen bis 100 – neue Abzeichen in 28 Tagen und deine ganze Sammlung<br>
+      🏅 Abzeichen bis 100 – neue Abzeichen in 28 Tagen und deine ganze Sammlung<br></span>
       🤝 +10, wenn dein Team diese Woche sein Wochenziel schafft. 💤 = seit 14 Tagen nicht gespielt.
     </details>
     <div id="leaderboardStatusNote" class="answer-feedback close" style="display:none;margin-bottom:1rem;"></div>
@@ -10112,8 +10112,11 @@ function computeLeagueScore(stats){
 
 /* ===========================================================
    SAISON-WERTUNG (Bundesligatabelle + Team-Tabelle)
-   Gezählt werden nur die letzten 28 Tage -- man kann auf- und absteigen,
-   Pausen kosten langsam Punkte, Neulinge zählen ab der ersten Runde voll.
+   Ab 2027 ist eine Saison ein Kalenderjahr: am 1. Januar stehen alle bei
+   0 Punkten (nur der Sammlungs-Anteil der Abzeichen wird mitgenommen),
+   bis zum 31. Dezember sammeln sich die Punkte an. Bis einschließlich
+   31.12.2026 gilt noch die alte Wertung der letzten 28 Tage, damit sich
+   bestehende Punktestände nicht rückwirkend ändern.
    Jedes Gerät lädt seine Tageswerte hoch (sDays usw., siehe
    buildSeasonPayload) und JEDER Betrachter rechnet die Punkte für SEIN
    heutiges Datum selbst aus (computeSeasonFromRow) -- so verfällt auch
@@ -10126,7 +10129,17 @@ const SEASON_BADGE_TOTAL = 129;
 const SEASON_DAYS = 28;
 const SEASON_ACTIVE_DAYS = 14;      // "aktiv" für die Team-Wertung
 const SEASON_RECENT_ROUNDS = 10;    // Genauigkeit = Schnitt der letzten Runden
-const SEASON_FULL = {correct:700, flameDays:20, mastered:40, newBadges:6};
+const SEASON_FULL = {correct:700, flameDays:20, mastered:40, newBadges:6};       // alte 28-Tage-Wertung
+const SEASON_FULL_YEAR = {correct:9000, flameDays:250, mastered:500, newBadges:30}; // Saison = Kalenderjahr
+const YEAR_SEASONS_FROM = "2027-01-01";
+/* Zeitraum der Saison aus Sicht von "today" (Datums-Schlüssel JJJJ-MM-TT). */
+function seasonWindow(today){
+  if(today >= YEAR_SEASONS_FROM){
+    const year = today.slice(0,4);
+    return {id:year, from:`${year}-01-01`, full:SEASON_FULL_YEAR, label:`Saison ${year}`, yearly:true};
+  }
+  return {id:"rolling", from:addDaysToDateKey(today, -(SEASON_DAYS-1)), full:SEASON_FULL, label:"letzte 28 Tage", yearly:false};
+}
 const SEASON_MAX = {fleiss:300, genau:250, konstanz:200, gelernt:150, abzSeason:60, abzTotal:40};
 const TEAM_WEEK_GOAL_PER_MEMBER = 150; // Tore (= richtige Antworten) pro aktivem Mitglied und Woche
 const TEAM_GOAL_BONUS = 10;            // für jedes aktive Mitglied, wenn das Team sein Wochenziel schafft
@@ -10140,6 +10153,14 @@ function recordRecentFirstTry(prof, pct, totalCards){
   // Tages-Höchststand merken: eine Runde darf die Saison-Genauigkeit am
   // selben Tag nie senken -- schwächere Runden wirken erst ab morgen
   const today = todayKey();
+  // neue Saison (Jahreswechsel): Genauigkeit beginnt mit den Runden der
+  // neuen Saison von vorn
+  const win = seasonWindow(today);
+  if(win.yearly && prof.stats.recentFirstTrySeason !== win.id){
+    prof.stats.recentFirstTry = [];
+    delete prof.stats.seasonAccHold;
+    prof.stats.recentFirstTrySeason = win.id;
+  }
   const before = seasonAccuracy(prof, today);
   const arr = Array.isArray(prof.stats.recentFirstTry) ? prof.stats.recentFirstTry : [];
   arr.push(Math.max(0, Math.min(100, Math.round(pct))));
@@ -10151,11 +10172,16 @@ function recordRecentFirstTry(prof, pct, totalCards){
 /* Genauigkeit für die Saison: Schnitt der letzten 10 Runden, am selben
    Tag aber nie unter dem heute schon erreichten Stand. */
 function seasonRealAccuracy(prof){
+  // in einer neuen Saison noch keine Runde gespielt: 0 (die Runden des
+  // Vorjahres zählen nicht mehr)
+  const win = seasonWindow(todayKey());
+  if(win.yearly && prof.stats.recentFirstTrySeason !== win.id) return 0;
   const recent = Array.isArray(prof.stats.recentFirstTry) ? prof.stats.recentFirstTry : [];
   // noch keine Runde seit dem Update gespielt: Bestwert etwas abgeschlagen
   // als Schätzung, bis echte Runden-Werte vorliegen
   const best = (prof.stats.records && prof.stats.records.bestFirstTryPct) || 0;
-  return recent.length ? Math.round(recent.reduce((x,y)=>x+y,0)/recent.length) : Math.round(best*0.9);
+  if(!recent.length) return win.yearly ? 0 : Math.round(best*0.9);
+  return Math.round(recent.reduce((x,y)=>x+y,0)/recent.length);
 }
 function seasonAccuracy(prof, today){
   const real = seasonRealAccuracy(prof);
@@ -10164,11 +10190,11 @@ function seasonAccuracy(prof, today){
 }
 
 /* Was ein Gerät für die Saison-Wertung hochlädt: nur Tageswerte der
-   letzten 28 Tage (richtige Antworten, Serien-Tag, Fach-6-Wörter),
+   laufenden Saison (richtige Antworten, Serien-Tag, Fach-6-Wörter),
    Freischalt-Daten neuer Abzeichen und die aktuelle Genauigkeit. */
 function buildSeasonPayload(prof, today){
   const log = ensureDailyLog(prof);
-  const from = addDaysToDateKey(today, -(SEASON_DAYS-1));
+  const from = seasonWindow(today).from;
   const sDays = {};
   let lastActiveDay = null;
   for(const k of Object.keys(log)){
@@ -10190,7 +10216,8 @@ function buildSeasonPayload(prof, today){
 
 /* Saisonpunkte eines Tabelleneintrags, aus Sicht des heutigen Tages. */
 function computeSeasonFromRow(row, today){
-  const from = addDaysToDateKey(today, -(SEASON_DAYS-1));
+  const win = seasonWindow(today);
+  const from = win.from, FULL = win.full;
   const weekFrom = weekStartKey(today);
   let correct = 0, flameDays = 0, mastered = 0, weekGoals = 0;
   for(const [k, v] of Object.entries(row.sDays || {})){
@@ -10205,11 +10232,11 @@ function computeSeasonFromRow(row, today){
   const newBadges = (row.sBadgeDays || []).filter(d=>d>=from && d<=today).length;
   const totalBadges = Math.min(SEASON_BADGE_TOTAL, row.achievementsUnlocked||0);
   const parts = {
-    fleiss: Math.round(SEASON_MAX.fleiss * Math.min(1, Math.sqrt(correct/SEASON_FULL.correct))),
+    fleiss: Math.round(SEASON_MAX.fleiss * Math.min(1, Math.sqrt(correct/FULL.correct))),
     genau: playedInSeason ? Math.round(SEASON_MAX.genau * Math.max(0, Math.min(100, Number(row.sAcc)||0)) / 100) : 0,
-    konstanz: Math.round(SEASON_MAX.konstanz * Math.min(1, flameDays/SEASON_FULL.flameDays)),
-    gelernt: Math.round(SEASON_MAX.gelernt * Math.min(1, mastered/SEASON_FULL.mastered)),
-    abzeichen: Math.min(SEASON_MAX.abzSeason, Math.round(newBadges*SEASON_MAX.abzSeason/SEASON_FULL.newBadges))
+    konstanz: Math.round(SEASON_MAX.konstanz * Math.min(1, flameDays/FULL.flameDays)),
+    gelernt: Math.round(SEASON_MAX.gelernt * Math.min(1, mastered/FULL.mastered)),
+    abzeichen: Math.min(SEASON_MAX.abzSeason, Math.round(newBadges*SEASON_MAX.abzSeason/FULL.newBadges))
       + Math.round(SEASON_MAX.abzTotal * Math.sqrt(totalBadges/SEASON_BADGE_TOTAL))
   };
   const score = parts.fleiss + parts.genau + parts.konstanz + parts.gelernt + parts.abzeichen;
@@ -14150,11 +14177,28 @@ function renderStatsScreen(){
 /* Cross-device leaderboard screen. Loading/error states are plain text in
    #leaderboardStatusNote (reusing the .answer-feedback.close styling);
    the actual ranked rows only render once a fetch has actually succeeded. */
+/* Erklärtext der Tabelle passend zur laufenden Saison (ab 2027 Kalenderjahr). */
+function renderSeasonExplain(){
+  const win = seasonWindow(todayKey());
+  const el = document.getElementById("lbExplainBody");
+  if(!el || !win.yearly) return;
+  const sub = document.getElementById("lbSeasonSub");
+  if(sub) sub.textContent = `Die Vokabel-Liga online · ${win.label}`;
+  const F = win.full;
+  el.innerHTML = `<b>${win.label}</b>: Gezählt wird vom 1. Januar bis 31. Dezember, am 1. Januar beginnen alle bei 0 (max. 1000 Punkte):<br>
+      ⚽ Fleiß bis 300 – richtige Antworten (voll ab ${F.correct.toLocaleString("de-DE")})<br>
+      🎯 Genauigkeit bis 250 – Erstversuch-Quote deiner letzten 10 Runden in dieser Saison (eine schwächere Runde zählt erst ab dem nächsten Tag, Trainings-Sessions zählen nur, wenn sie die Quote heben)<br>
+      🔥 Konstanz bis 200 – Tage mit geschafftem Tagesziel (voll ab ${F.flameDays})<br>
+      📦 Gelernt bis 150 – Wörter, die in Fach 6 angekommen sind (voll ab ${F.mastered})<br>
+      🏅 Abzeichen bis 100 – neue Abzeichen in dieser Saison (voll ab ${F.newBadges}) und deine ganze Sammlung, die du mitnimmst<br>`;
+}
+
 async function renderLeaderboardScreen(){
   const prof = getCurrentProfileObj();
   const labelEl = document.getElementById("leaderboardProfileLabel");
   const avatarPrefix = prof && prof.avatar ? prof.avatar+" " : "";
   labelEl.textContent = prof ? `Profil: ${avatarPrefix}${state.currentProfile}` : "";
+  renderSeasonExplain();
 
   const statusEl = document.getElementById("leaderboardStatusNote");
   const bodyEl = document.getElementById("leaderboardTableBody");
@@ -16529,7 +16573,7 @@ function initHeroBanner(){
 /* Sichtbar unten auf der Kader-Seite -- damit sich prüfen lässt, ob ein
    Gerät (v.a. die iPhone-Homescreen-App) schon die neueste Version lädt.
    Bei jeder veröffentlichten Änderung hochzählen. */
-const APP_BUILD = "2026-12-12.1";
+const APP_BUILD = "2026-12-31.1";
 
 function initApp(){
   const versionEl = document.getElementById("appVersionLabel");

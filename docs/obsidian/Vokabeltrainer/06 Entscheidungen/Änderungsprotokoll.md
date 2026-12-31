@@ -1,7 +1,7 @@
 ---
 tags: [projekt/vokabeltrainer, typ/historie]
 aliases: [Änderungsprotokoll, Changelog, Vokabeltrainer Changelog, Vokabeltrainer – Änderungshistorie]
-aktualisiert: 2026-12-12
+aktualisiert: 2026-12-31
 ---
 
 # Änderungsprotokoll
@@ -255,6 +255,9 @@ Regeln im Detail: [[Punkte pro Runde]] · Bücher: [[Bücher-Übersicht]]
 ### 2026-12-12
 - Wörter mit 2 oder mehr Tipps stehen bei „Schwierige Wörter“  
   *Warum:* Sie sollen in der nächsten Runde („Schwierige üben“) noch einmal geübt werden. Fach, Punkte und Quote bleiben unberührt; echte Fehler unverändert.
+### 2026-12-31
+- Saison = Kalenderjahr: Am 1. Januar starten Tabelle und Team-Tabelle bei 0, die Punkte sammeln sich bis Silvester an  
+  *Warum:* Wunsch nach einer echten Saison mit Neustart zum Jahreswechsel. Abzeichen-Sammlung wird mitgenommen; der 31.12.2026 bleibt unverändert.
 
 ## Dokumentation
 - 2026-12-04: Obsidian-Vault für das Repo angelegt (`docs/obsidian/`).
